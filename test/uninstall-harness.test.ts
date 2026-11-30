@@ -174,7 +174,8 @@ describe('ledger-backed uninstall', () => {
             `Generated for agent-presence by @rivus/agent-kit: forwards ${agent === 'pi' ? 'Pi' : agent} events`
           );
           expect(text).toContain('spawnSync');
-          expect(text).toContain('timeout: 5000');
+          expect(text).toContain('const TIMEOUT_MS = 5000');
+          expect(text).toContain('timeout: TIMEOUT_MS');
           expect(text).toContain(agent === 'opencode' ? 'session.idle' : 'session_shutdown');
         } else {
           const hooks = installedHooksSchema.parse(JSON.parse(text)).hooks;

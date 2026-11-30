@@ -22,27 +22,31 @@ describe('harness runtime boundary', () => {
     expect([...readFileSync(join(repoRoot, rootFile), 'utf8').matchAll(/\brunPromiseExit\b/g)]).toHaveLength(1);
   });
 
-  it('resolves one exact Effect version shared by the kit peer and both kit packages', () => {
+  it('resolves one Effect version satisfying the kit peer and shared by both kit packages', () => {
     const kitUrl = new URL(import.meta.resolve('@rivus/agent-kit/package.json'));
-    const kit = z
-      .object({ version: z.string(), peerDependencies: z.object({ effect: z.string() }) })
-      .parse(JSON.parse(readFileSync(kitUrl, 'utf8')));
+    const collabUrl = new URL(import.meta.resolve('@rivus/agent-kit-collab/package.json'));
+    const kitSchema = z.object({ version: z.string(), peerDependencies: z.object({ effect: z.string() }) });
+    const kit = kitSchema.parse(JSON.parse(readFileSync(kitUrl, 'utf8')));
+    const collab = kitSchema.parse(JSON.parse(readFileSync(collabUrl, 'utf8')));
     const pkg = z
       .object({ dependencies: z.record(z.string(), z.string()) })
       .parse(JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')));
     const version = kit.version;
-    const peer = kit.peerDependencies.effect;
-    expect(peer).toMatch(/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/);
+    const peerRange = kit.peerDependencies.effect;
+    const effect = pkg.dependencies.effect;
+    expect(peerRange).toMatch(/^\^\d+\.\d+\.\d+$/);
+    expect(collab.peerDependencies.effect).toBe(peerRange);
+    expect(effect).toMatch(/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/);
+    expect(effect?.split('.')[0]).toBe(peerRange.slice(1).split('.')[0]);
     expect(pkg.dependencies['@rivus/agent-kit']).toBe(version);
     expect(pkg.dependencies['@rivus/agent-kit-collab']).toBe(version);
-    expect(pkg.dependencies.effect).toBe(peer);
     const lockfile = readFileSync(join(repoRoot, 'pnpm-lock.yaml'), 'utf8');
     const packages = (lockfile.split('\n---\n').at(-1) ?? '').split('\nsnapshots:')[0] ?? '';
-    expect([...packages.matchAll(/^  effect@([^:]+):$/gm)].map((match) => match[1])).toEqual([peer]);
-    expect([...new Set([...lockfile.matchAll(/^  effect@([^:]+):/gm)].map((match) => match[1]))]).toEqual([peer]);
-    expect(lockfile).toContain(`'@rivus/agent-kit@${version}(effect@${peer})'`);
+    expect([...packages.matchAll(/^  effect@([^:]+):$/gm)].map((match) => match[1])).toEqual([effect]);
+    expect([...new Set([...lockfile.matchAll(/^  effect@([^:]+):/gm)].map((match) => match[1]))]).toEqual([effect]);
+    expect(lockfile).toContain(`'@rivus/agent-kit@${version}(effect@${effect})'`);
     expect(lockfile).toContain(
-      `'@rivus/agent-kit-collab@${version}(@rivus/agent-kit@${version}(effect@${peer}))(effect@${peer})'`
+      `'@rivus/agent-kit-collab@${version}(@rivus/agent-kit@${version}(effect@${effect}))(effect@${effect})'`
     );
   });
 });

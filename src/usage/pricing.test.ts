@@ -113,7 +113,13 @@ describe('resolvePricing', () => {
       cacheWrite: 1,
       cacheRead: 0.5
     });
-    expect(resolvePricing('gpt-5.5', every)).toEqual({ input: 2, output: 4, cacheWrite: 1, cacheRead: 0.5 });
+    expect(resolvePricing('gpt-5.5', every)).toEqual({
+      ...litellmPrices['gpt-5.5'],
+      input: 2,
+      output: 4,
+      cacheWrite: 1,
+      cacheRead: 0.5
+    });
   });
 
   it('gives an incomplete override of an untabulated key no price instead of guessing', () => {
