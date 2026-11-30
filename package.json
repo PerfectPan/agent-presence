@@ -56,18 +56,18 @@
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "@perfectpan/lint-config": "github:PerfectPan/lint-config#v0.9.1",
-    "@types/node": "^24.19.1",
-    "jscpd": "5.4.2",
-    "knip": "6.45.1",
+    "@types/node": "^24.19.2",
+    "jscpd": "5.4.3",
+    "knip": "6.48.0",
     "typescript": "^7.0.2",
     "vite-plus": "1.7.0"
   },
   "dependencies": {
-    "@clack/prompts": "1.8.1",
+    "@clack/prompts": "1.9.0",
     "@rivus/agent-kit": "0.22.0",
     "@rivus/agent-kit-collab": "0.22.0",
     "effect": "4.0.5",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devEngines": {
     "runtime": [
