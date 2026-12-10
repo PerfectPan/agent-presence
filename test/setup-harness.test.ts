@@ -786,7 +786,7 @@ describe('setup through the harness', () => {
 
     expectStopped();
     expect(ui.showNote).toHaveBeenCalledWith(
-      "Grok: no hook of its own for Stop; Grok runs Claude Code's Stop hook in ~/.claude/settings.json",
+      "Grok Build: no hook of its own for Stop; Grok Build runs Claude Code's Stop hook in ~/.claude/settings.json",
       'Dropped hooks'
     );
   });
