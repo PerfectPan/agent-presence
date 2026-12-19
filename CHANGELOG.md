@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.1
+
+### Patch Changes
+
+- [#177](https://github.com/PerfectPan/agent-presence/pull/177) [`c719699`](https://github.com/PerfectPan/agent-presence/commit/c719699eedd3cce295526fbb0947c7f75d296b84) Thanks [@renovate](https://github.com/apps/renovate)! - Upgrade `@rivus/agent-kit` and `@rivus/agent-kit-collab` to `0.29.0` and `effect` to `4.1.5`.
+
 ## 0.13.0
 
 ### Minor Changes
