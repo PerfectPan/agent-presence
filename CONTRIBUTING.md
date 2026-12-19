@@ -160,9 +160,10 @@ Trusted Publishing cannot be configured until the package exists on npm. To boot
   Lock-file maintenance runs on the first day of each month from 00:00 to 06:59 in Asia/Shanghai.
 
   `config:recommended` requests a **Dependency Dashboard** issue; after the hosted app creates it, use its
-  checkboxes to retry or recreate an update. npm security findings can come from Renovate's OSV checks (`osvVulnerabilityAlerts`), and
-  `vulnerabilityAlerts.rangeStrategy: "bump"` keeps security fixes on the tested `pnpm install` path. Security PRs
-  can bypass release-age and schedule limits.
+  checkboxes to retry or recreate an update. npm security findings can come from Renovate's OSV checks (`osvVulnerabilityAlerts`),
+  `vulnerabilityAlerts.rangeStrategy: "bump"` keeps security fixes on the tested `pnpm install` path, and
+  `vulnerabilityAlerts.minimumReleaseAge: "2 days"` stays above `pnpm-workspace.yaml`'s one-day install policy so
+  lockfile generation does not fail on brand-new releases. Security PRs still bypass the weekly schedule.
 
 - **Actions update ownership**: Renovate is the sole regular version-update owner. If its hosted Actions updates
   fail, restore the [previous Dependabot Actions configuration](https://github.com/PerfectPan/agent-presence/blob/867ad7e635c44c88a86e648d241a83e267626109/.github/dependabot.yml)
