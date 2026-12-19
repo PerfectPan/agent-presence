@@ -1,8 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>PerfectPan/renovate-config",
-    "github>PerfectPan/renovate-config:lock-file-maintenance"
+    "github>PerfectPan/lint-config//renovate/default",
+    "github>PerfectPan/lint-config//renovate/lock-file-maintenance"
   ],
   "prBodyNotes": [
     "Bot PRs carry no changeset. If this PR changes a published package's behavior, add a patch changeset per [Changesets](https://github.com/PerfectPan/agent-presence/blob/main/CONTRIBUTING.md#changesets) before merging."
